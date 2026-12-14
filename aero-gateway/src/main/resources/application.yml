@@ -1,0 +1,112 @@
+server:
+  address: 127.0.0.1
+  port: 8080
+
+spring:
+  application:
+    name: aero-gateway
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD}
+      database: 0
+      timeout: 3000ms
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_ADDR:127.0.0.1:8848}
+        namespace: ${NACOS_NAMESPACE:public}
+        username: ${NACOS_USERNAME:nacos}
+        password: ${NACOS_PASSWORD:}
+        enabled: ${NACOS_ENABLED:false}
+        register-enabled: ${NACOS_ENABLED:false}
+    gateway:
+      discovery:
+        locator:
+          enabled: false          # 关闭按服务名自动路由，全部手写，可控
+          lower-case-service-id: true
+      routes:
+        - id: auth
+          uri: ${ORDER_SERVICE_URI:lb://aero-order-service}
+          predicates:
+            - Path=/api/auth/**
+          filters:
+            - StripPrefix=1
+        - id: order
+          uri: ${ORDER_SERVICE_URI:lb://aero-order-service}
+          predicates:
+            - Path=/api/order/**
+          filters:
+            - StripPrefix=2
+        - id: material
+          uri: ${MATERIAL_SERVICE_URI:lb://aero-material-service}
+          predicates:
+            - Path=/api/material/**
+          filters:
+            - StripPrefix=2
+        - id: process
+          uri: ${PROCESS_SERVICE_URI:lb://aero-process-service}
+          predicates:
+            - Path=/api/process/**
+          filters:
+            - StripPrefix=2
+        - id: labor
+          uri: ${LABOR_SERVICE_URI:lb://aero-labor-service}
+          predicates:
+            - Path=/api/labor/**
+          filters:
+            - StripPrefix=2
+        - id: board
+          uri: ${BOARD_SERVICE_URI:lb://aero-board-service}
+          predicates:
+            - Path=/api/board/**
+          filters:
+            - StripPrefix=2
+      httpclient:
+        connect-timeout: 3000
+        response-timeout: 15s
+
+aero:
+  gateway:
+    auth:
+      secret: ${JWT_SECRET}
+      expire-seconds: 7200
+      white-list:
+        - /api/auth/login
+        - /api/auth/captcha
+        - /doc.html
+        - /webjars/**
+        - /v3/api-docs/**
+        - /swagger-ui/**
+        - /actuator/**
+        - /*/doc.html
+        - /*/v3/api-docs/**
+    cors:
+      allowed-origins:
+        - "*"
+      allowed-methods:
+        - GET
+        - POST
+        - PUT
+        - DELETE
+        - OPTIONS
+        - PATCH
+      allowed-headers:
+        - "*"
+      allow-credentials: false
+      max-age: 3600
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.aeromes.gateway: DEBUG
+    org.springframework.cloud.gateway: INFO

@@ -1,0 +1,31 @@
+server:
+  address: 127.0.0.1
+  port: ${SUPPLY_PORT:8094}
+  shutdown: graceful
+  tomcat:
+    threads:
+      max: 32
+      min-spare: 2
+messaging:
+  enabled: ${EXT_MQ_ENABLED:false}
+  port: ${EXT_MQ_PORT:5673}
+  user: ${EXT_MQ_USER:aeromes_ext}
+  password: ${EXT_MQ_PASSWORD:}
+  vhost: ${EXT_MQ_VHOST:aeromes_ext}
+spring:
+  application:
+    name: aeromes-supply-extension
+  datasource:
+    url: jdbc:postgresql://${SUPPLY_DB_HOST:127.0.0.1}:${SUPPLY_DB_PORT:5432}/aeromes_supply_db
+    username: ${SUPPLY_DB_USER:aeromes_supply}
+    password: ${SUPPLY_DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 8
+      minimum-idle: 1
+      connection-timeout: 5000
+  sql:
+    init:
+      mode: never
+supply:
+  jwt-secret: ${JWT_SECRET}
+  course-url: ${SUPPLY_COURSE_URL:http://127.0.0.1:8080/api}

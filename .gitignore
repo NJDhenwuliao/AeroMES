@@ -1,0 +1,38 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.local
+*.local.ps1
+*.pem
+*.key
+*.pfx
+*.p12
+*.jks
+
+# IDE and OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Build and interpreter outputs
+target/
+node_modules/
+dist/
+.vite/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+coverage/
+
+# Runtime data and generated reports
+data/
+logs/
+runtime/
+backups/
+*.log
+*.dump
+*.zip

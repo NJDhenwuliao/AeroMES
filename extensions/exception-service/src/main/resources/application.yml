@@ -1,0 +1,43 @@
+server:
+  address: 127.0.0.1
+  port: ${EXT_PORT:8091}
+  shutdown: graceful
+  tomcat:
+    threads:
+      max: 32
+      min-spare: 2
+messaging:
+  enabled: ${EXT_MQ_ENABLED:false}
+  port: ${EXT_MQ_PORT:5673}
+  user: ${EXT_MQ_USER:aeromes_ext}
+  password: ${EXT_MQ_PASSWORD:}
+  vhost: ${EXT_MQ_VHOST:aeromes_ext}
+spring:
+  application:
+    name: aeromes-exception-extension
+  datasource:
+    url: jdbc:postgresql://${EXT_DB_HOST:127.0.0.1}:${EXT_DB_PORT:5432}/aeromes_extension_db
+    username: ${EXT_DB_USER:aeromes_ext}
+    password: ${EXT_DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 8
+      minimum-idle: 1
+      connection-timeout: 5000
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+  sql:
+    init:
+      mode: never
+ext:
+  course-url: ${EXT_COURSE_URL:http://127.0.0.1:8080/api}
+  jwt-secret: ${JWT_SECRET}
+  lease-seconds: ${EXT_LEASE_SECONDS:45}
+  agent-url: ${EXT_AGENT_URL:http://127.0.0.1:8092}
+  attention-first-seconds: ${EXT_ATTENTION_FIRST_SECONDS:3600}
+  attention-second-seconds: ${EXT_ATTENTION_SECOND_SECONDS:86400}
+  attention-poll-ms: ${EXT_ATTENTION_POLL_MS:60000}
+logging:
+  level:
+    root: INFO
+    org.springframework.jdbc: WARN

@@ -1,0 +1,153 @@
+.workspace-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.workspace-topline,
+.workspace-nav {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+.workspace-topline {
+  min-height: 68px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+.workspace-brand,
+.workspace-account {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.workspace-brand {
+  color: var(--ink);
+  text-decoration: none;
+}
+.workspace-brand strong {
+  font-size: 19px;
+}
+.workspace-brand small,
+.workspace-identity small {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.workspace-mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border-radius: 8px;
+  color: #fff;
+  background: var(--accent);
+}
+.workspace-mark svg {width: 20px;height: 20px}
+.workspace-account {
+  font-size: 13px;
+}
+.workspace-identity {text-align: right;overflow-wrap: anywhere}
+.workspace-network {
+  color: var(--muted);
+  margin: 0;
+}
+.workspace-network i {background: #23836a}
+.workspace-network i.offline {background: #bb7419}
+.workspace-signout {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 38px;
+  background: #f2f6f5;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.workspace-signout svg,
+.workspace-nav svg {width: 17px;height: 17px;flex: 0 0 auto}
+.workspace-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 4px;
+}
+.workspace-nav a {
+  display: flex;
+  gap: 7px;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 14px 11px;
+  min-height: 44px;
+  border-bottom: 3px solid transparent;
+  color: #42616a;
+  text-decoration: none;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.workspace-nav a:hover {background: #f2f6f5}
+.workspace-nav a.router-link-active {
+  color: #075e50;
+  font-weight: 700;
+  background: #e8f4ef;
+  border-color: #147361;
+}
+.workspace-header a:focus-visible,
+.workspace-signout:focus-visible {outline: 2px solid var(--accent);outline-offset: -2px}
+.workspace-skip {
+  position: absolute;
+  z-index: 20;
+  left: 12px;
+  padding: 10px;
+  color: #fff;
+  background: var(--accent);
+  transform: translateY(-120%);
+}
+.workspace-skip:focus {transform: translateY(8px)}
+.workspace-content {
+  max-width: 1480px;
+  padding: 26px 28px 38px;
+}
+.workspace-content h1 {font-size: 26px;letter-spacing: 0}
+.workspace-content .nav-link {color: #075e50;margin-left: 0;white-space: normal}
+.workspace-content .panel {border-radius: 8px}
+.workspace-content textarea {
+  display: block;
+  width: 100%;
+  min-height: 80px;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border: 1px solid #cbdadb;
+  border-radius: 7px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+}
+.workspace-content textarea:focus-visible {outline: 2px solid #70b7aa;outline-offset: 1px}
+.workspace-content :target {scroll-margin-top: 130px}
+@media (max-width: 850px) {
+  .workspace-nav {display: grid;grid-template-columns: repeat(4,minmax(0,1fr));gap: 0}
+  .workspace-nav a {padding: 8px 2px 5px;min-width: 0;min-height: 40px;font-size: 12px}
+  .workspace-topline,.workspace-nav,.workspace-content {padding-left: 16px;padding-right: 16px}
+  .workspace-content :target {scroll-margin-top: 165px}
+}
+@media (max-width: 520px) {
+  .workspace-header {position: static}
+  .workspace-topline {min-height: 62px}
+  .workspace-brand,.workspace-account {gap: 7px}
+  .workspace-brand small,.workspace-identity small,.workspace-signout span {display: none}
+  .workspace-mark {width: 27px;height: 27px;flex-basis: 27px}
+  .workspace-mark svg {width: 16px;height: 16px}
+  .workspace-brand strong {font-size: 16px}
+  .workspace-signout {padding: 8px}
+  .workspace-nav a {gap: 3px;line-height: 1.3;white-space: normal;text-align: center}
+  .workspace-nav svg {width: 13px;height: 13px}
+  .workspace-content {padding-top: 18px}
+  .workspace-content :target {scroll-margin-top: 12px}
+}
